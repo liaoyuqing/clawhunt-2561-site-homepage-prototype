@@ -1,4 +1,4 @@
-# run_at 2026-12-11T18:18:14.558Z
+# run_at 2026-12-11T18:28:28.847Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 AC1	viewports	期望=2	实测=2	证据=board-desktop-1440.png
 AC1	nav_visible_desktop	期望=1	实测=1	证据=board-desktop-1440.png

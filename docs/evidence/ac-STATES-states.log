@@ -1,4 +1,4 @@
-# run_at 2026-12-11T18:18:14.558Z
+# run_at 2026-12-11T18:28:28.847Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 STATES	events_empty_hidden	期望=1（整块隐藏）	实测=1	证据=events-empty.png
 STATES	image_error_fallback	期望=1（显示纹理回退）	实测=1	证据=image-error-fallback.png

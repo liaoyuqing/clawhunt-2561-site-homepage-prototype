@@ -68,3 +68,13 @@ booking-error.png	19349 bytes
 events-empty.png	91828 bytes
 image-error-fallback.png	21674 bytes
 space-anchor-open-desk.png	85815 bytes
+board-desktop-1440.png	324657 bytes
+board-mobile-375.png	228536 bytes
+mobile-menu-open.png	15034 bytes
+booking-form.png	33846 bytes
+booking-submitting.png	34002 bytes
+booking-done.png	24997 bytes
+booking-error.png	19349 bytes
+events-empty.png	91842 bytes
+image-error-fallback.png	21674 bytes
+space-anchor-open-desk.png	85815 bytes

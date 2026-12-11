@@ -1,4 +1,4 @@
-# run_at 2026-12-11T18:18:14.558Z
+# run_at 2026-12-11T18:28:28.847Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 AC2	sections	期望=8	实测=8	证据=board-desktop-1440.png
 AC2	section_names_exact	期望=8 逐字一致	实测=导航 / 首屏 / 数据条 / 空间类型卡 / 近期活动 / Logo 墙 / 播客专区 / 页脚	证据=board-desktop-1440.png

@@ -20,18 +20,19 @@ S1-PROTO-033 交付工程：会员空间平台官网首页的灰度线框中保�
 
 ## 运行环境
 
-- Node.js 20 及以上（本机实测 v26.13.1）。
-- 仅测试需要浏览器：Playwright 1.65.2 配套的 Chromium。首次可在工程内执行 `npx playwright install chromium`；本机已有浏览器缓存时无需重复下载。
-- 页面运行时零依赖、零构建：不需要 npm install，不需要数据库、缓存或任何后端服务；不加载第三方 SDK，不发起外部请求。
-- 自动化用例只是评审复现工具：需一次性执行 `npm install` 安装 @playwright/test，并用 `npx playwright install chromium` 安装配套浏览器（仅该准备步骤需要网络）；页面本身仍不请求外部资源。
+- 页面本体：纯静态 HTML / CSS / JS，无构建、无第三方 SDK、无外部请求，不依赖 Node、npm、数据库、缓存或后端服务。
+- 直接双击 app/index.html（file://）可看全部界面并手工走通预约主流程；?booking=fail 与 ?events=none 两个 URL 参数态与自动化用例需经 http 提供，端口 4912。
+- http 启动二选一：`node scripts/serve.mjs`（需 Node ≥18，本机实测 v26.13.1）或 `python -m http.server 4912 -d app`（需 Python 3）。Node 只在起服务或跑 Playwright 时需要，页面本身不需要 Node。
+- 自动化用例只是评审复现工具：一次性 `npm install` 安装 @playwright/test，并用 `npx playwright install chromium` 安装配套浏览器（仅该准备步骤需要网络）；它们不是页面运行时依赖。
 
 ## 运行
 
 ```
-node scripts/serve.mjs
+node scripts/serve.mjs                # 需 Node ≥18
+python -m http.server 4912 -d app     # 需 Python 3，等价
 ```
 
-脚本启动本机静态服务（默认端口 4912），浏览器打开终端输出的地址即可。也可使用 `npm start`；或不启服务，直接双击 app/index.html 查看并把预约参观流程走通。
+启动后浏览器打开本机 4912 端口即可。也可直接双击 app/index.html 查看界面并手工走通预约主流程；失败态（?booking=fail）与空活动态（?events=none）需在 http 地址后追加参数。
 
 ## 测试与自检
 

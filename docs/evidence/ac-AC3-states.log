@@ -1,4 +1,4 @@
-# run_at 2026-12-11T18:18:14.558Z
+# run_at 2026-12-11T18:28:28.847Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 AC3	button_disabled_until_valid	期望=1	实测=1（空表单禁用）	证据=booking-form.png
 AC3	disabled_at_10_digits	期望=1	实测=1（10 位手机号仍禁用）	证据=booking-form.png
