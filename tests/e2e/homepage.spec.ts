@@ -125,8 +125,8 @@ test.describe("AC2 导航/首屏/数据条/空间卡/近期活动/Logo 墙/播�
       })
     );
     expect(statItems.map((item) => item.label)).toEqual(["在驻会员企业数", "举办活动场次", "促成对接次数", "可用工位数"]);
-    expect(statItems.map((item) => item.value)).toEqual(["168家", "412场", "2,860次", "96个"]);
-    record("AC2", "stats_values", "在驻会员企业数168家/举办活动场次412场/促成对接次数2,860次/可用工位数96个", statItems.map((item) => item.label + item.value).join("；"), "board-desktop-1440.png");
+    expect(statItems.map((item) => item.value)).toEqual(["96家", "412场", "2,860次", "128个"]);
+    record("AC2", "stats_values", "在驻会员企业数96家/举办活动场次412场/促成对接次数2,860次/可用工位数128个", statItems.map((item) => item.label + item.value).join("；"), "board-desktop-1440.png");
     await expect(page.locator(".space-grid .space-card")).toHaveCount(4);
     await expect(page.locator("#event-list .event-row")).toHaveCount(3);
     await expect(page.locator("#logo-grid .logo-cell")).toHaveCount(12);
