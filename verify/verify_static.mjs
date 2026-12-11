@@ -45,6 +45,12 @@ const navBlock = indexHtml.match(/<nav class="nav-links"[\s\S]*?<\/nav>/)?.[0] |
 const navLinks = [...navBlock.matchAll(/<a href=/g)].length;
 line("nav_links", "5", String(navLinks), navLinks === 5);
 line("form_fields", "4", String(countAll(indexHtml, /<input/g)), countAll(indexHtml, /<input/g) === 4);
+const bookingTriggers = countAll(indexHtml, /data-open="booking"/g);
+line("booking_entrypoints", "4（导航/抽屉/首屏申请入会/首屏预约参观）", String(bookingTriggers), bookingTriggers === 4);
+const applyLeft = countAll(indexHtml, /apply-dialog|data-open="apply"/g);
+line("apply_dialog_removed", "0", String(applyLeft), applyLeft === 0);
+const guardOk = js.includes('bookingState === "submitting"') && js.includes('bookingDialog.addEventListener("close"');
+line("booking_state_guard", "1（提交入口二次校验 + 关闭复位）", guardOk ? "1" : "0", guardOk);
 
 /* 3. 虚构标注 */
 line("fiction_note_stats", "1", String(indexHtml.includes("虚构示例值") ? 1 : 0), indexHtml.includes("虚构示例值"));

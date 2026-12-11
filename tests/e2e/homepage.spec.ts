@@ -196,6 +196,86 @@ test.describe("AC3 预约参观：填写 → 提交 → 已收到", () => {
     await expect(page.locator("#bk-phone")).toHaveValue("13800001234");
     record("AC3", "error_keep_input", "1", "1（重试后手机号保留）", "booking-error.png");
   });
+
+  test("AC3 导航、首屏与抽屉入口统一打开同一个预约弹层", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.locator('.nav-actions [data-open="booking"]').click();
+    await expect(page.locator("#booking-dialog")).toBeVisible();
+    await expect(page.locator("#booking-title")).toHaveText("预约参观");
+    record("AC3", "nav_entry_same_dialog", "预约参观弹层", "#booking-dialog 可见", "e2e-run.log");
+    await page.locator('#booking-dialog .dialog-close[data-close="booking"]').click();
+    await expect(page.locator("#booking-dialog")).toBeHidden();
+
+    await page.locator('.hero-actions .btn-primary[data-open="booking"]').click();
+    await expect(page.locator("#booking-dialog")).toBeVisible();
+    record("AC3", "hero_entry_same_dialog", "预约参观弹层", "#booking-dialog 可见", "e2e-run.log");
+    await page.locator('#booking-dialog .dialog-close[data-close="booking"]').click();
+    await expect(page.locator("#booking-dialog")).toBeHidden();
+
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+    await page.locator("#hamburger").click();
+    await page.locator("#mobile-drawer .drawer-apply").click();
+    await expect(page.locator("#booking-dialog")).toBeVisible();
+    record("AC3", "drawer_entry_same_dialog", "预约参观弹层", "#booking-dialog 可见", "e2e-run.log");
+  });
+
+  test("AC3 提交幂等：连点两次只发生一次 loading 与一次 done", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.locator("#hero-booking").click();
+    await page.locator("#bk-name").fill("示例用户");
+    await page.locator("#bk-phone").fill("13800001234");
+    await page.locator("#bk-company").fill("示例科技有限公司");
+    await page.locator("#bk-date").fill("2027-01-20");
+    await page.evaluate(() => {
+      const dialog = document.getElementById("booking-dialog");
+      const states: string[] = [];
+      (window as unknown as { __bookingStates: string[] }).__bookingStates = states;
+      if (dialog) {
+        new MutationObserver(() => states.push(dialog.getAttribute("data-booking-state") || "")).observe(dialog, { attributes: true, attributeFilter: ["data-booking-state"] });
+      }
+      const form = document.getElementById("booking-form") as HTMLFormElement | null;
+      if (form) { form.requestSubmit(); form.requestSubmit(); }
+    });
+    await expect(page.locator("#booking-submit")).toBeDisabled();
+    await expect(page.locator("#booking-loading")).toBeVisible();
+    await expect(page.locator("#booking-result")).toBeVisible({ timeout: 8000 });
+    const states = await page.evaluate(() => (window as unknown as { __bookingStates: string[] }).__bookingStates);
+    expect(states).toEqual(["loading", "done"]);
+    await expect(page.locator("#booking-result .result-text")).toHaveCount(1);
+    record("AC3", "double_submit_idempotent", "states loading→done 各 1 次，结果文案 1 处", states.join("→") + "，结果文案 1 处", "e2e-run.log");
+  });
+
+  test("AC3 提交中关闭弹层取消定时器，重开后可正常提交", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.locator("#hero-booking").click();
+    await page.locator("#bk-name").fill("示例用户");
+    await page.locator("#bk-phone").fill("13800001234");
+    await page.locator("#bk-company").fill("示例科技有限公司");
+    await page.locator("#bk-date").fill("2027-01-20");
+    await page.locator("#booking-submit").click();
+    await expect(page.locator("#booking-loading")).toBeVisible();
+    await page.locator('#booking-dialog .dialog-close[data-close="booking"]').click();
+    await expect(page.locator("#booking-dialog")).toBeHidden();
+    await page.waitForTimeout(1700);
+    await expect(page.locator("#booking-result")).toBeHidden();
+    await expect(page.locator("#booking-dialog")).toHaveAttribute("data-booking-state", "form");
+    record("AC3", "close_during_submit_cancels_timer", "关闭后 1.7s 无迟到成功态", (await page.locator("#booking-result").isHidden()) ? "无迟到成功态" : "出现迟到成功态", "e2e-run.log");
+
+    await page.locator("#hero-booking").click();
+    await expect(page.locator("#booking-dialog")).toBeVisible();
+    await expect(page.locator("#booking-form-panel")).toBeVisible();
+    await page.locator("#bk-name").fill("示例用户");
+    await page.locator("#bk-phone").fill("13800001234");
+    await page.locator("#bk-company").fill("示例科技有限公司");
+    await page.locator("#bk-date").fill("2027-02-10");
+    await page.locator("#booking-submit").click();
+    await expect(page.locator("#booking-result")).toBeVisible({ timeout: 8000 });
+    record("AC3", "resubmit_after_close", "重开后提交成功", "已收到", "e2e-run.log");
+  });
 });
 
 /* ============ AC4 无真实联系方式 ============ */

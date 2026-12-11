@@ -6,13 +6,13 @@ S1-PROTO-033 交付工程：会员空间平台官网首页的灰度线框中保�
 
 | 路径 | 内容 |
 | --- | --- |
-| `app/index.html` | 首页：导航、首屏、数据条、空间卡、近期活动、Logo 墙、播客专区、页脚，以及预约 / 活动详情 / 入会申请三个弹层 |
+| `app/index.html` | 首页：导航、首屏、数据条、空间卡、近期活动、Logo 墙、播客专区、页脚，以及预约（兼入会申请）与活动详情两个弹层 |
 | `app/space.html` | 空间卡锚点目标页，4 个锚点区块，用于演示跳转与目标高亮 |
 | `app/styles.css` | 灰度线框样式、768 断点、375 无横滚布局、弹层与抽屉 |
 | `app/app.js` | 导航吸顶、抽屉、弹层、活动详情、播客播放态、图片回退、预约表单状态机 |
 | `app/assets/venue.svg` | 空间实景示意矢量图（本地资源，无外链） |
 | `scripts/serve.mjs` | 本地静态服务，默认端口 4912，仅监听本机 |
-| `tests/e2e/homepage.spec.ts` | 11 条 Playwright 用例，覆盖 4 条验收条件与全部状态 |
+| `tests/e2e/homepage.spec.ts` | 14 条 Playwright 用例，覆盖 4 条验收条件、统一入口、提交幂等与全部状态 |
 | `verify/verify_static.mjs` | 不依赖浏览器的静态自检：区块顺序与数量、虚构标注、联系方式与禁词扫描 |
 | `docs/INTERACTION.md` | 交互说明交付物 |
 | `docs/screenshots/` | 双画板、汉堡菜单、预约三步、失败态、空活动、图片回退、空间锚点截图 |
@@ -20,10 +20,11 @@ S1-PROTO-033 交付工程：会员空间平台官网首页的灰度线框中保�
 
 ## 运行环境
 
-- 页面本体：纯静态 HTML / CSS / JS，无构建、无第三方 SDK、无外部请求，不依赖 Node、npm、数据库、缓存或后端服务。
+- 运行依赖：任一支持原生 `<dialog>` 的现代浏览器（Chrome / Edge 等）。页面本体为纯静态 HTML / CSS / JS，无构建、无第三方 SDK、无外部请求，不连后端、数据库或缓存。
+- http 演示与自动化需要静态文件服务，二选一：`node scripts/serve.mjs`（需 Node ≥18，本机实测 v26.13.1）或 `python -m http.server 4912 -d app`（需 Python 3）；端口固定 4912。
 - 直接双击 app/index.html（file://）可看全部界面并手工走通预约主流程；?booking=fail 与 ?events=none 两个 URL 参数态与自动化用例需经 http 提供，端口 4912。
 - http 启动二选一：`node scripts/serve.mjs`（需 Node ≥18，本机实测 v26.13.1）或 `python -m http.server 4912 -d app`（需 Python 3）。Node 只在起服务或跑 Playwright 时需要，页面本身不需要 Node。
-- 自动化用例只是评审复现工具：一次性 `npm install` 安装 @playwright/test，并用 `npx playwright install chromium` 安装配套浏览器（仅该准备步骤需要网络）；它们不是页面运行时依赖。
+- 自动化工具链：一次性 `npm install` 安装 @playwright/test，并用 `npx playwright install chromium` 安装配套浏览器（仅该准备步骤需要网络）；它是评审复现工具链，不是页面运行时依赖。
 
 ## 运行
 
@@ -37,7 +38,7 @@ python -m http.server 4912 -d app     # 需 Python 3，等价
 ## 测试与自检
 
 ```
-npx playwright test            # 11 条端到端用例
+npx playwright test            # 14 条端到端用例
 node verify/verify_static.mjs  # 静态自检，退出码 0 表示全部通过
 ```
 
@@ -45,7 +46,7 @@ Playwright 配置内的 `webServer` 会自动启动静态服务；若本机已�
 
 本机实测结果：
 
-- `npx playwright test`：11 passed，退出码 0。
+- `npx playwright test`：14 passed，退出码 0。
 - `node verify/verify_static.mjs`：ALL PASS，退出码 0。
 
 ## 验收条件逐条复现
@@ -64,10 +65,11 @@ Playwright 配置内的 `webServer` 会自动启动静态服务；若本机已�
 
 ### AC3 预约参观弹层走通填写 → 提交 → 显示已收到
 
-1. 首页点击「预约参观」。
+1. 首页点击「预约参观」，或点击导航 / 抽屉 / 首屏的「入会申请」「申请入会」——四处入口统一打开同一个预约弹层，弹层标题为「预约参观」。
 2. 空表单时提交按钮禁用；填 10 位手机号仍禁用；补齐姓名、11 位手机号、企业名称、晚于今天的期望日期后启用；截图 `docs/screenshots/booking-form.png`。
 3. 提交后进入提交中状态：按钮变「提交中…」、输入框禁用、加载条出现；截图 `docs/screenshots/booking-submitting.png`。
 4. 1.4 秒后显示「已收到您的预约」与「已收到，工作人员将联系你。」，并回显四项输入；截图 `docs/screenshots/booking-done.png`。
+5. 提交幂等：连点两次提交只发生一次 loading 与一次 done；提交中关闭弹层会取消定时器并复位，重新打开后可再次正常提交（均有端到端断言）。
 
 ### AC4 不出现真实地址、手机号或其他真实联系方式
 

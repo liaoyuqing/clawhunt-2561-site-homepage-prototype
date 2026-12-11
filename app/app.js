@@ -80,7 +80,6 @@
     trigger.addEventListener("click", function () {
       var name = trigger.getAttribute("data-open");
       if (name === "booking") { resetBooking(); openDialog(document.getElementById("booking-dialog")); }
-      if (name === "apply") openDialog(document.getElementById("apply-dialog"));
     });
   });
 
@@ -89,11 +88,10 @@
       var name = trigger.getAttribute("data-close");
       if (name === "booking") closeDialog(document.getElementById("booking-dialog"));
       if (name === "event") closeDialog(document.getElementById("event-dialog"));
-      if (name === "apply") closeDialog(document.getElementById("apply-dialog"));
     });
   });
 
-  ["booking-dialog", "event-dialog", "apply-dialog"].forEach(function (id) {
+  ["booking-dialog", "event-dialog"].forEach(function (id) {
     var dialog = document.getElementById(id);
     if (!dialog) return;
     dialog.addEventListener("click", function (event) {
@@ -167,6 +165,7 @@
   var statusLine = document.getElementById("booking-form-status");
   var retryBtn = document.getElementById("booking-retry");
   var submitTimer = null;
+  var bookingState = "idle";
 
   var fields = {
     name: document.getElementById("bk-name"),
@@ -221,6 +220,14 @@
 
   function resetBooking() {
     if (submitTimer) { window.clearTimeout(submitTimer); submitTimer = null; }
+    bookingState = "idle";
+    Object.keys(fields).forEach(function (key) {
+      if (fields[key]) fields[key].disabled = false;
+    });
+    if (submitBtn) {
+      submitBtn.textContent = "提交预约";
+      submitBtn.setAttribute("aria-busy", "false");
+    }
     if (bookingForm) {
       bookingForm.reset();
       bookingForm.hidden = false;
@@ -279,13 +286,15 @@
   }
 
   function submitBooking() {
+    if (bookingState === "submitting") return;
     if (!isValidForm()) return;
+    bookingState = "submitting";
     setLoading(true);
     submitTimer = window.setTimeout(function () {
       submitTimer = null;
       setLoading(false);
-      if (bookingShouldFail) showFailure();
-      else showSuccess();
+      if (bookingShouldFail) { bookingState = "error"; showFailure(); }
+      else { bookingState = "done"; showSuccess(); }
     }, 1400);
   }
 
@@ -304,11 +313,19 @@
 
   if (retryBtn) {
     retryBtn.addEventListener("click", function () {
+      bookingState = "idle";
       if (errorPanel) errorPanel.hidden = true;
       if (formPanel) formPanel.hidden = false;
       if (bookingForm) bookingForm.hidden = false;
       if (bookingDialog) bookingDialog.setAttribute("data-booking-state", "form");
       paintValidity();
+    });
+  }
+
+  if (bookingDialog) {
+    bookingDialog.addEventListener("close", function () {
+      /* 关闭弹层即取消进行中的定时器并复位，避免提交中关闭后迟到写入 */
+      resetBooking();
     });
   }
 

@@ -131,12 +131,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2701,
+                      "duration": 3202,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:28.873Z",
+                      "startTime": "2026-12-11T18:42:07.782Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -173,12 +173,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 791,
+                      "duration": 1276,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:32.714Z",
+                      "startTime": "2026-12-11T18:42:11.498Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -215,12 +215,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2561,
+                      "duration": 2537,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:33.519Z",
+                      "startTime": "2026-12-11T18:42:12.794Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -249,12 +249,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2800,
+                      "duration": 3044,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:36.096Z",
+                      "startTime": "2026-12-11T18:42:15.349Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -266,13 +266,115 @@
               "file": "homepage.spec.ts",
               "line": 182,
               "column": 3
+            },
+            {
+              "title": "AC3 导航、首屏与抽屉入口统一打开同一个预约弹层",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1473,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T18:42:18.410Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84e7eb052e8cbae1c9f0-16894dacb2fdc62a7b32",
+              "file": "homepage.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "AC3 提交幂等：连点两次只发生一次 loading 与一次 done",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3090,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T18:42:19.907Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84e7eb052e8cbae1c9f0-92ef43c4a48722d59ebc",
+              "file": "homepage.spec.ts",
+              "line": 224,
+              "column": 3
+            },
+            {
+              "title": "AC3 提交中关闭弹层取消定时器，重开后可正常提交",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-11T18:42:23.017Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84e7eb052e8cbae1c9f0-a1a3d08084a58b13dc71",
+              "file": "homepage.spec.ts",
+              "line": 251,
+              "column": 3
             }
           ]
         },
         {
           "title": "AC4 画板中不出现真实地址、手机号或真实联系方式",
           "file": "homepage.spec.ts",
-          "line": 215,
+          "line": 295,
           "column": 6,
           "specs": [
             {
@@ -291,12 +393,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 658,
+                      "duration": 811,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:38.910Z",
+                      "startTime": "2026-12-11T18:42:27.870Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -306,7 +408,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-469ec56f9bbfaf27168b",
               "file": "homepage.spec.ts",
-              "line": 216,
+              "line": 296,
               "column": 3
             },
             {
@@ -325,12 +427,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 638,
+                      "duration": 718,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:39.581Z",
+                      "startTime": "2026-12-11T18:42:28.696Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -340,7 +442,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-5d0b1c9266e1fe0589e8",
               "file": "homepage.spec.ts",
-              "line": 241,
+              "line": 321,
               "column": 3
             }
           ]
@@ -348,7 +450,7 @@
         {
           "title": "状态覆盖：近期活动为空、图片加载失败",
           "file": "homepage.spec.ts",
-          "line": 262,
+          "line": 342,
           "column": 6,
           "specs": [
             {
@@ -367,12 +469,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 881,
+                      "duration": 923,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:40.232Z",
+                      "startTime": "2026-12-11T18:42:29.429Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -382,7 +484,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-7762fc38cbb7ef2fdb70",
               "file": "homepage.spec.ts",
-              "line": 263,
+              "line": 343,
               "column": 3
             },
             {
@@ -401,12 +503,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 821,
+                      "duration": 839,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:41.126Z",
+                      "startTime": "2026-12-11T18:42:30.367Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -416,7 +518,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-9dfdc6a586bf1f01eeea",
               "file": "homepage.spec.ts",
-              "line": 271,
+              "line": 351,
               "column": 3
             }
           ]
@@ -424,7 +526,7 @@
         {
           "title": "交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态",
           "file": "homepage.spec.ts",
-          "line": 287,
+          "line": 367,
           "column": 6,
           "specs": [
             {
@@ -443,12 +545,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1805,
+                      "duration": 2105,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:41.961Z",
+                      "startTime": "2026-12-11T18:42:31.226Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -458,7 +560,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-1b600ada1b82f6401f4a",
               "file": "homepage.spec.ts",
-              "line": 288,
+              "line": 368,
               "column": 3
             },
             {
@@ -477,12 +579,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 820,
+                      "duration": 1194,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:43.778Z",
+                      "startTime": "2026-12-11T18:42:33.348Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -492,7 +594,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-750bf910fe41da1e8496",
               "file": "homepage.spec.ts",
-              "line": 304,
+              "line": 384,
               "column": 3
             },
             {
@@ -511,12 +613,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 715,
+                      "duration": 1218,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-11T18:28:44.611Z",
+                      "startTime": "2026-12-11T18:42:34.556Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -526,7 +628,7 @@
               ],
               "id": "84e7eb052e8cbae1c9f0-7cb08704ec43fdd08497",
               "file": "homepage.spec.ts",
-              "line": 315,
+              "line": 395,
               "column": 3
             }
           ]
@@ -536,9 +638,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T18:28:27.590Z",
-    "duration": 21789.136000000002,
-    "expected": 11,
+    "startTime": "2026-12-11T18:42:06.518Z",
+    "duration": 34637.223,
+    "expected": 14,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

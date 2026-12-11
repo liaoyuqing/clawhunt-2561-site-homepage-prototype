@@ -7,6 +7,9 @@ PASS	logo_cells	期望=12	实测=12
 PASS	podcast_cards	期望=3	实测=3
 PASS	nav_links	期望=5	实测=5
 PASS	form_fields	期望=4	实测=4
+PASS	booking_entrypoints	期望=4（导航/抽屉/首屏申请入会/首屏预约参观）	实测=4
+PASS	apply_dialog_removed	期望=0	实测=0
+PASS	booking_state_guard	期望=1（提交入口二次校验 + 关闭复位）	实测=1
 PASS	fiction_note_stats	期望=1	实测=1
 PASS	fiction_note_logos	期望=1	实测=1
 PASS	icp	期望=示例备案号	实测=备案号：示例 ICP 备 00000000 号（虚构示例）
@@ -24,4 +27,4 @@ PASS	collect_word	期望=0	实测=0
 PASS	viewport_meta	期望=1	实测=1
 PASS	mobile_breakpoint	期望=1	实测=1
 PASS	space_anchors	期望=4	实测=4
-SUMMARY	ALL PASS	checks=25
+SUMMARY	ALL PASS	checks=28

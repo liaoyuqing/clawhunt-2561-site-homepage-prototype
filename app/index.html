@@ -24,7 +24,7 @@
         <a href="#about">关于我们</a>
       </nav>
       <div class="nav-actions">
-        <button type="button" class="btn btn-primary btn-sm" data-open="apply">入会申请</button>
+        <button type="button" class="btn btn-primary btn-sm" data-open="booking">入会申请</button>
         <button type="button" class="hamburger" id="hamburger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="hamburger-line"></span>
           <span class="hamburger-line"></span>
@@ -47,7 +47,7 @@
       <a href="#logos">会员企业</a>
       <a href="#about">关于我们</a>
     </nav>
-    <button type="button" class="btn btn-primary drawer-apply" data-open="apply">入会申请</button>
+    <button type="button" class="btn btn-primary drawer-apply" data-open="booking">入会申请</button>
     <p class="drawer-note">本原型中所有企业、活动与数据均为虚构示例。</p>
   </aside>
 
@@ -61,7 +61,7 @@
           <p class="hero-sub">约 100 家会员企业的资源、活动与人脉，在同一处空间里持续发生。</p>
           <p class="hero-sub hero-sub-2">从一张工位到整层定制，从一场沙龙到一次产业对接，空间不只是场地。</p>
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-open="apply">申请入会</button>
+            <button type="button" class="btn btn-primary" data-open="booking">申请入会</button>
             <button type="button" class="btn btn-ghost" data-open="booking" id="hero-booking">预约参观</button>
           </div>
           <p class="hero-note">灰度线框原型：数据、企业与活动均为虚构示例，背景为示意纹理。</p>
@@ -326,7 +326,7 @@
       <button type="button" class="dialog-close" data-close="booking" aria-label="关闭预约参观弹层">×</button>
     </div>
     <div class="booking-form-panel" data-state="form" id="booking-form-panel">
-      <p class="dialog-lead">留下基本信息，我们会安排一次 30 分钟的到访体验。以下均为演示数据，不会真实提交。</p>
+      <p class="dialog-lead">入会申请与预约参观共用本弹层：留下基本信息，我们会安排一次 30 分钟的到访体验。以下均为演示数据，不会真实提交。</p>
       <form class="booking-form" id="booking-form" novalidate>
         <div class="field">
           <label for="bk-name">姓名</label>
@@ -400,26 +400,6 @@
     <p class="event-detail-note">活动、时间与场地均为虚构示例，场地名称不含真实地址。</p>
     <div class="dialog-actions">
       <button type="button" class="btn btn-primary" data-close="event">知道了</button>
-    </div>
-  </dialog>
-
-  <dialog class="dialog dialog-apply" id="apply-dialog" aria-labelledby="apply-title">
-    <div class="dialog-head">
-      <div>
-        <p class="dialog-kicker">MEMBERSHIP</p>
-        <h2 id="apply-title">入会申请</h2>
-      </div>
-      <button type="button" class="dialog-close" data-close="apply" aria-label="关闭入会申请弹层">×</button>
-    </div>
-    <p class="dialog-lead">入会申请流程将在后续工单接入。本原型中，申请入口仅演示按钮与弹层交互。</p>
-    <ul class="apply-list">
-      <li>第一步：提交企业与联系人信息（本单不采集真实信息）。</li>
-      <li>第二步：工作人员联系并确认空间需求。</li>
-      <li>第三步：安排到访体验，确认会员权益。</li>
-    </ul>
-    <p class="apply-note">如希望了解空间，可先使用「预约参观」表单。</p>
-    <div class="dialog-actions">
-      <button type="button" class="btn btn-primary" data-close="apply">知道了</button>
     </div>
   </dialog>
 

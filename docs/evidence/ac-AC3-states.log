@@ -1,4 +1,4 @@
-# run_at 2026-12-11T18:28:28.847Z
+# run_at 2026-12-11T18:42:07.760Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 AC3	button_disabled_until_valid	期望=1	实测=1（空表单禁用）	证据=booking-form.png
 AC3	disabled_at_10_digits	期望=1	实测=1（10 位手机号仍禁用）	证据=booking-form.png
@@ -8,3 +8,9 @@ AC3	booking_flow_steps	期望=3	实测=3（表单→提交中→已收到）	证
 AC3	submitted_text	期望=已收到，工作人员将联系你	实测=已收到，工作人员将联系你。	证据=booking-done.png
 AC3	recap_phone	期望=回显 13800001234	实测=13800001234	证据=booking-done.png
 AC3	error_keep_input	期望=1	实测=1（重试后手机号保留）	证据=booking-error.png
+AC3	nav_entry_same_dialog	期望=预约参观弹层	实测=#booking-dialog 可见	证据=e2e-run.log
+AC3	hero_entry_same_dialog	期望=预约参观弹层	实测=#booking-dialog 可见	证据=e2e-run.log
+AC3	drawer_entry_same_dialog	期望=预约参观弹层	实测=#booking-dialog 可见	证据=e2e-run.log
+AC3	double_submit_idempotent	期望=states loading→done 各 1 次，结果文案 1 处	实测=loading→done，结果文案 1 处	证据=e2e-run.log
+AC3	close_during_submit_cancels_timer	期望=关闭后 1.7s 无迟到成功态	实测=无迟到成功态	证据=e2e-run.log
+AC3	resubmit_after_close	期望=重开后提交成功	实测=已收到	证据=e2e-run.log
