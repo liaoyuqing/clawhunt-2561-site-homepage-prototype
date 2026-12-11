@@ -1,0 +1,10 @@
+# run_at 2026-12-11T17:04:58.098Z
+# 字段：AC	状态项	期望值	实测值	证据文件
+AC3	button_disabled_until_valid	期望=1	实测=1（空表单禁用）	证据=booking-form.png
+AC3	disabled_at_10_digits	期望=1	实测=1（10 位手机号仍禁用）	证据=booking-form.png
+AC3	enabled_at_11_digits	期望=1	实测=1	证据=booking-form.png
+AC3	state_submitting	期望=提交中可见	实测=提交中可见	证据=booking-submitting.png
+AC3	booking_flow_steps	期望=3	实测=3（表单→提交中→已收到）	证据=booking-done.png
+AC3	submitted_text	期望=已收到，工作人员将联系你	实测=已收到，工作人员将联系你。	证据=booking-done.png
+AC3	recap_phone	期望=回显 13800001234	实测=13800001234	证据=booking-done.png
+AC3	error_keep_input	期望=1	实测=1（重试后手机号保留）	证据=booking-error.png

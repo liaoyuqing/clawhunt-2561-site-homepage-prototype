@@ -1,0 +1,19 @@
+# run_at 2026-12-11T17:04:58.098Z
+# 字段：AC	状态项	期望值	实测值	证据文件
+AC2	sections	期望=8	实测=8	证据=board-desktop-1440.png
+AC2	section_names_exact	期望=8 逐字一致	实测=导航 / 首屏 / 数据条 / 空间类型卡 / 近期活动 / Logo 墙 / 播客专区 / 页脚	证据=board-desktop-1440.png
+AC2	section_visible_nav	期望=导航	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_hero	期望=首屏	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_stats	期望=数据条	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_spaces	期望=空间类型卡	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_events	期望=近期活动	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_logos	期望=Logo 墙	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_podcasts	期望=播客专区	实测=可见	证据=board-desktop-1440.png
+AC2	section_visible_footer	期望=页脚	实测=可见	证据=board-desktop-1440.png
+AC2	data_items	期望=4	实测=4	证据=board-desktop-1440.png
+AC2	space_cards	期望=4	实测=4	证据=board-desktop-1440.png
+AC2	recent_events	期望=3	实测=3	证据=board-desktop-1440.png
+AC2	logo_wall	期望=12	实测=12	证据=board-desktop-1440.png
+AC2	podcasts	期望=3	实测=3	证据=board-desktop-1440.png
+AC2	stats_note	期望=含虚构标注	实测=以上四项数据均为虚构示例值，仅用于原型演示，不代表真实经营数据。	证据=board-desktop-1440.png
+AC2	icp_text	期望=示例备案号	实测=备案号：示例 ICP 备 00000000 号（虚构示例）	证据=board-desktop-1440.png

@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>会员空间平台 · 官网首页（灰度原型 · 虚构示例）</title>
+  <meta name="description" content="会员空间平台官网首页可点击原型：首屏价值主张、空间与活动导流。页面数据、企业与活动均为虚构示例。">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-nav" data-section="nav" data-section-name="导航" id="top">
+    <div class="shell nav-shell">
+      <a class="brand" href="/" aria-label="会员空间平台首页">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">示例空间</span>
+        <span class="brand-sub">MEMBER SPACE</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/" class="is-current">首页</a>
+        <a href="/space.html">空间</a>
+        <a href="#events">活动日历</a>
+        <a href="#logos">会员企业</a>
+        <a href="#about">关于我们</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open="apply">入会申请</button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="mobile-drawer" hidden aria-label="移动端导航菜单">
+    <div class="drawer-head">
+      <span class="drawer-title">导航</span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="收起导航菜单">×</button>
+    </div>
+    <nav class="drawer-links" aria-label="移动端主导航">
+      <a href="/">首页</a>
+      <a href="/space.html">空间</a>
+      <a href="#events">活动日历</a>
+      <a href="#logos">会员企业</a>
+      <a href="#about">关于我们</a>
+    </nav>
+    <button type="button" class="btn btn-primary drawer-apply" data-open="apply">入会申请</button>
+    <p class="drawer-note">本原型中所有企业、活动与数据均为虚构示例。</p>
+  </aside>
+
+  <main id="main">
+
+    <section class="section hero" data-section="hero" data-section-name="首屏">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">会员空间平台 · 官网首页原型</p>
+          <h1>让每一次相遇，<br>都成为一次合作</h1>
+          <p class="hero-sub">约 100 家会员企业的资源、活动与人脉，在同一处空间里持续发生。</p>
+          <p class="hero-sub hero-sub-2">从一张工位到整层定制，从一场沙龙到一次产业对接，空间不只是场地。</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open="apply">申请入会</button>
+            <button type="button" class="btn btn-ghost" data-open="booking" id="hero-booking">预约参观</button>
+          </div>
+          <p class="hero-note">灰度线框原型：数据、企业与活动均为虚构示例，背景为示意纹理。</p>
+        </div>
+        <div class="hero-visual" role="img" aria-label="首屏背景示意图：灰色斜线纹理与三块几何图形">
+          <span class="hero-visual-tag">背景示意图</span>
+          <span class="hero-visual-caption">SPACE / MEMBER / CONNECT</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stats" data-section="stats" data-section-name="数据条">
+      <div class="shell">
+        <ul class="stat-list" id="stat-list">
+          <li class="stat-item" data-stat="members">
+            <strong class="stat-value">168</strong>
+            <span class="stat-label">家在驻会员企业</span>
+          </li>
+          <li class="stat-item" data-stat="events">
+            <strong class="stat-value">412</strong>
+            <span class="stat-label">场活动已举办</span>
+          </li>
+          <li class="stat-item" data-stat="matches">
+            <strong class="stat-value">2,860</strong>
+            <span class="stat-label">次资源对接促成</span>
+          </li>
+          <li class="stat-item" data-stat="desks">
+            <strong class="stat-value">96</strong>
+            <span class="stat-label">个可用工位</span>
+          </li>
+        </ul>
+        <p class="stats-note">以上四项数据均为虚构示例值，仅用于原型演示，不代表真实经营数据。</p>
+      </div>
+    </section>
+
+    <section class="section spaces" data-section="spaces" data-section-name="空间类型卡" id="spaces">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">SEC.03 / SPACE TYPES</p>
+          <h2>四种空间，一条成长路径</h2>
+          <p class="section-lead">从单人办公到整层定制，按团队规模与协作方式选择空间。点击卡片查看对应空间说明。</p>
+        </div>
+        <div class="space-grid">
+          <a class="space-card" href="/space.html#open-desk" data-anchor="open-desk">
+            <span class="space-index">01</span>
+            <h3>开放工位</h3>
+            <p class="space-desc">适合 1–3 人小队灵活入驻，共享会议与活动资源。</p>
+            <p class="space-meta">面积区间 12–40 平方米</p>
+            <span class="space-link">查看空间详情 →</span>
+          </a>
+          <a class="space-card" href="/space.html#private-office" data-anchor="private-office">
+            <span class="space-index">02</span>
+            <h3>独立办公室</h3>
+            <p class="space-desc">4–12 人团队独立办公，保留与平台活动、会员网络的连接。</p>
+            <p class="space-meta">面积区间 40–120 平方米</p>
+            <span class="space-link">查看空间详情 →</span>
+          </a>
+          <a class="space-card" href="/space.html#full-floor" data-anchor="full-floor">
+            <span class="space-index">03</span>
+            <h3>整层定制</h3>
+            <p class="space-desc">10 人以上团队整层规划，可定制前台、会议与展示区。</p>
+            <p class="space-meta">面积区间 300–800 平方米</p>
+            <span class="space-link">查看空间详情 →</span>
+          </a>
+          <a class="space-card" href="/space.html#meeting-venue" data-anchor="meeting-venue">
+            <span class="space-index">04</span>
+            <h3>会议与活动场地</h3>
+            <p class="space-desc">20–120 人活动、路演与私享会，含签到与茶歇动线。</p>
+            <p class="space-meta">面积区间 80–260 平方米</p>
+            <span class="space-link">查看空间详情 →</span>
+          </a>
+        </div>
+        <figure class="venue-photo" aria-labelledby="venue-caption">
+          <div class="venue-photo-frame">
+            <img id="venue-photo" src="assets/venue.svg" width="640" height="360" alt="空间实景示意图像，加载失败时显示纹理示意">
+            <div class="img-fallback" id="img-fallback" data-state="fallback" hidden>
+              <span class="img-fallback-mark" aria-hidden="true">▧</span>
+              <p>图片未能加载，已显示示意纹理</p>
+              <p class="img-fallback-sub">请检查网络或图片地址；原型中以斜线纹理替代。</p>
+            </div>
+          </div>
+          <figcaption id="venue-caption">空间实景示意（虚构示例图像，非真实场地照片）。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section events" data-section="events" data-section-name="近期活动" id="events">
+      <div class="shell">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">SEC.04 / CALENDAR</p>
+            <h2>近期活动</h2>
+            <p class="section-lead">三场近期活动，点击任意一场查看活动日历详情。</p>
+          </div>
+          <span class="pill">本月 · 示例日程</span>
+        </div>
+        <ul class="event-list" id="event-list">
+          <li class="event-row" data-event="salon" data-title="会员专享沙龙 · 空间运营" data-date="2026-12-06" data-time="14:00–16:30" data-venue="三层多功能厅（示例场地）" data-type="会员沙龙">
+            <button type="button" class="event-hit" data-event-open="salon">
+              <span class="event-date"><strong>12.06</strong><em>周六</em></span>
+              <span class="event-main">
+                <span class="event-title">会员专享沙龙 · 空间运营</span>
+                <span class="event-sub">聊聊会员空间的日常运营与活动转化</span>
+              </span>
+              <span class="tag">会员沙龙</span>
+              <span class="event-link">查看详情 →</span>
+            </button>
+          </li>
+          <li class="event-row" data-event="podcast" data-title="创始人播客录制 · 现场版" data-date="2026-12-09" data-time="19:00–20:30" data-venue="二层直播间（示例场地）" data-type="播客录制">
+            <button type="button" class="event-hit" data-event-open="podcast">
+              <span class="event-date"><strong>12.09</strong><em>周二</em></span>
+              <span class="event-main">
+                <span class="event-title">创始人播客录制 · 现场版</span>
+                <span class="event-sub">对谈会员企业创始人，聊增长与协作</span>
+              </span>
+              <span class="tag">播客录制</span>
+              <span class="event-link">查看详情 →</span>
+            </button>
+          </li>
+          <li class="event-row" data-event="live" data-title="会员资源对接 · 线上直播" data-date="2026-12-12" data-time="20:00–21:00" data-venue="线上直播（示例直播间）" data-type="线上直播">
+            <button type="button" class="event-hit" data-event-open="live">
+              <span class="event-date"><strong>12.12</strong><em>周五</em></span>
+              <span class="event-main">
+                <span class="event-title">会员资源对接 · 线上直播</span>
+                <span class="event-sub">六家会员企业发布合作需求，现场连线</span>
+              </span>
+              <span class="tag">线上直播</span>
+              <span class="event-link">查看详情 →</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section logos" data-section="logos" data-section-name="Logo 墙" id="logos">
+      <div class="shell">
+        <div class="section-head">
+          <p class="section-kicker">SEC.05 / MEMBERS</p>
+          <h2>会员企业</h2>
+          <p class="section-lead">12 家会员企业标识示例，全部为虚构名称与图形，不指向任何真实企业。</p>
+        </div>
+        <div class="logo-grid" id="logo-grid">
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">星</span><figcaption>星禾</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">云</span><figcaption>云枢</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">澜</span><figcaption>澜川</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">墨</span><figcaption>墨野</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">禾</span><figcaption>禾序</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">玖</span><figcaption>玖合</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">宁</span><figcaption>宁远</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">衡</span><figcaption>衡川</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">序</span><figcaption>序光</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">叙</span><figcaption>叙白</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">汇</span><figcaption>汇朗</figcaption></figure>
+          <figure class="logo-cell"><span class="logo-mark" aria-hidden="true">清</span><figcaption>清屿</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section podcasts" data-section="podcasts" data-section-name="播客专区" id="podcasts">
+      <div class="shell">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">SEC.06 / PODCAST</p>
+            <h2>创始人播客</h2>
+            <p class="section-lead">最新三期节目，嘉宾均为虚构姓名，播放按钮仅演示交互状态。</p>
+          </div>
+          <span class="pill">EP.40 – EP.42</span>
+        </div>
+        <div class="podcast-grid">
+          <article class="podcast-card">
+            <div class="podcast-top">
+              <span class="podcast-ep">EP.42</span>
+              <span class="podcast-duration">38 分 12 秒</span>
+            </div>
+            <h3>会员空间的第二增长曲线</h3>
+            <p class="podcast-guest">嘉宾：林述（虚构）</p>
+            <div class="podcast-actions">
+              <button type="button" class="play-btn" aria-pressed="false" aria-label="播放 EP.42 会员空间的第二增长曲线"><span class="play-icon" aria-hidden="true">▶</span><span class="play-text">播放</span></button>
+              <span class="podcast-note">原型不加载音频</span>
+            </div>
+          </article>
+          <article class="podcast-card">
+            <div class="podcast-top">
+              <span class="podcast-ep">EP.41</span>
+              <span class="podcast-duration">42 分 05 秒</span>
+            </div>
+            <h3>从场地运营到资源连接</h3>
+            <p class="podcast-guest">嘉宾：周砚（虚构）</p>
+            <div class="podcast-actions">
+              <button type="button" class="play-btn" aria-pressed="false" aria-label="播放 EP.41 从场地运营到资源连接"><span class="play-icon" aria-hidden="true">▶</span><span class="play-text">播放</span></button>
+              <span class="podcast-note">原型不加载音频</span>
+            </div>
+          </article>
+          <article class="podcast-card">
+            <div class="podcast-top">
+              <span class="podcast-ep">EP.40</span>
+              <span class="podcast-duration">35 分 48 秒</span>
+            </div>
+            <h3>一百家企业的活动运营笔记</h3>
+            <p class="podcast-guest">嘉宾：陈屿（虚构）</p>
+            <div class="podcast-actions">
+              <button type="button" class="play-btn" aria-pressed="false" aria-label="播放 EP.40 一百家企业的活动运营笔记"><span class="play-icon" aria-hidden="true">▶</span><span class="play-text">播放</span></button>
+              <span class="podcast-note">原型不加载音频</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="section site-footer" data-section="footer" data-section-name="页脚" id="footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand" id="about">
+          <span class="brand-mark brand-mark-lg" aria-hidden="true"></span>
+          <p class="footer-brand-name">示例空间</p>
+          <p class="footer-brand-desc">会员空间平台 · 官网首页原型。约 100 家会员企业的虚构示例场景，用于演示首屏价值主张、空间与活动导流。</p>
+          <p class="footer-brand-note">本页所有企业、活动、数据与场地均为虚构示例，不采集真实联系信息。</p>
+        </div>
+        <nav class="footer-col" aria-label="页脚站点导航">
+          <h4>站点导航</h4>
+          <a href="/">首页</a>
+          <a href="/space.html">空间</a>
+          <a href="#events">活动日历</a>
+          <a href="#logos">会员企业</a>
+          <a href="#about">关于我们</a>
+        </nav>
+        <div class="footer-col">
+          <h4>关于</h4>
+          <a href="#about">平台介绍</a>
+          <a href="#about">加入我们</a>
+          <a href="#footer-contact">站内联系</a>
+          <p class="footer-col-note" id="footer-contact">联系请通过站内预约表单，本页不提供电话与邮箱。</p>
+        </div>
+        <div class="footer-col">
+          <h4>合规</h4>
+          <a href="#footer">隐私政策</a>
+          <a href="#footer">服务条款</a>
+          <p class="footer-col-note" id="icp-note">备案号：示例 ICP 备 00000000 号（虚构示例）</p>
+        </div>
+        <div class="footer-qr">
+          <div class="qr-frame" role="img" aria-label="小程序码示意图，灰色方块矩阵">
+            <span class="qr-finder qr-tl"></span>
+            <span class="qr-finder qr-tr"></span>
+            <span class="qr-finder qr-bl"></span>
+          </div>
+          <p>小程序码（示意）</p>
+        </div>
+      </div>
+      <div class="shell footer-bottom">
+        <p>© 2026 示例空间科技有限公司 · 灰度线框原型 · 全部数据与文案虚构</p>
+        <p class="footer-bottom-note">S1-PROTO-033 · 官网首页</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <dialog class="dialog dialog-booking" id="booking-dialog" aria-labelledby="booking-title">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker">BOOK A VISIT</p>
+        <h2 id="booking-title">预约参观</h2>
+      </div>
+      <button type="button" class="dialog-close" data-close="booking" aria-label="关闭预约参观弹层">×</button>
+    </div>
+    <div class="booking-form-panel" data-state="form" id="booking-form-panel">
+      <p class="dialog-lead">留下基本信息，我们会安排一次 30 分钟的到访体验。以下均为演示数据，不会真实提交。</p>
+      <form class="booking-form" id="booking-form" novalidate>
+        <div class="field">
+          <label for="bk-name">姓名</label>
+          <input id="bk-name" name="name" type="text" autocomplete="off" maxlength="20" aria-describedby="bk-name-hint">
+          <p class="field-hint" id="bk-name-hint">请填写 2–20 个字符，示例姓名如「示例用户」。</p>
+        </div>
+        <div class="field">
+          <label for="bk-phone">手机号</label>
+          <input id="bk-phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="11" aria-describedby="bk-phone-hint">
+          <p class="field-hint" id="bk-phone-hint">仅校验 11 位手机号格式，不校验真实性，也不会真实发送。</p>
+        </div>
+        <div class="field">
+          <label for="bk-company">企业名称</label>
+          <input id="bk-company" name="company" type="text" autocomplete="off" maxlength="40" aria-describedby="bk-company-hint">
+          <p class="field-hint" id="bk-company-hint">请填写 2–40 个字符，示例企业名称为虚构。</p>
+        </div>
+        <div class="field">
+          <label for="bk-date">期望日期</label>
+          <input id="bk-date" name="date" type="date" aria-describedby="bk-date-hint">
+          <p class="field-hint" id="bk-date-hint">请选择今天之后的日期。</p>
+        </div>
+        <p class="form-status" id="booking-form-status" role="status" aria-live="polite">请完整填写四项信息后提交。</p>
+        <div class="booking-actions">
+          <button type="submit" class="btn btn-primary" id="booking-submit" disabled>提交预约</button>
+          <button type="button" class="btn btn-ghost" data-close="booking">取消</button>
+        </div>
+        <p class="form-note">原型演示：提交后不会发送任何数据，也不会联系你。</p>
+      </form>
+      <div class="booking-loading" data-state="loading" id="booking-loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <p>正在提交预约，请稍候…</p>
+      </div>
+    </div>
+    <div class="booking-result" data-state="done" id="booking-result" hidden>
+      <span class="result-mark" aria-hidden="true">✓</span>
+      <h3>已收到您的预约</h3>
+      <p class="result-text">已收到，工作人员将联系你。</p>
+      <p class="result-sub">工作人员会在 1 个工作日内与你联系。本原型不会真实发送信息。</p>
+      <dl class="result-recap">
+        <div><dt>姓名</dt><dd id="recap-name">—</dd></div>
+        <div><dt>手机号</dt><dd id="recap-phone">—</dd></div>
+        <div><dt>企业名称</dt><dd id="recap-company">—</dd></div>
+        <div><dt>期望日期</dt><dd id="recap-date">—</dd></div>
+      </dl>
+      <button type="button" class="btn btn-primary" data-close="booking">关闭</button>
+    </div>
+    <div class="booking-result booking-error" data-state="error" id="booking-error" hidden>
+      <span class="result-mark result-mark-error" aria-hidden="true">!</span>
+      <h3>提交失败，请稍后重试</h3>
+      <p class="result-text">提交失败，请检查网络后重试。错误码 ERR-SITE-5011。</p>
+      <p class="result-sub">表单内容已保留，点击重试可直接再次提交。</p>
+      <button type="button" class="btn btn-primary" id="booking-retry">重试</button>
+      <button type="button" class="btn btn-ghost" data-close="booking">关闭</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog-event" id="event-dialog" aria-labelledby="event-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker" id="event-dialog-type">活动类型</p>
+        <h2 id="event-dialog-title">活动详情</h2>
+      </div>
+      <button type="button" class="dialog-close" data-close="event" aria-label="关闭活动详情弹层">×</button>
+    </div>
+    <dl class="event-detail">
+      <div><dt>时间</dt><dd id="event-detail-time">—</dd></div>
+      <div><dt>场地</dt><dd id="event-detail-venue">—</dd></div>
+      <div><dt>类型</dt><dd id="event-detail-type-text">—</dd></div>
+    </dl>
+    <p class="event-detail-desc" id="event-detail-desc">—</p>
+    <p class="event-detail-note">活动、时间与场地均为虚构示例，场地名称不含真实地址。</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" data-close="event">知道了</button>
+    </div>
+  </dialog>
+
+  <dialog class="dialog dialog-apply" id="apply-dialog" aria-labelledby="apply-title">
+    <div class="dialog-head">
+      <div>
+        <p class="dialog-kicker">MEMBERSHIP</p>
+        <h2 id="apply-title">入会申请</h2>
+      </div>
+      <button type="button" class="dialog-close" data-close="apply" aria-label="关闭入会申请弹层">×</button>
+    </div>
+    <p class="dialog-lead">入会申请流程将在后续工单接入。本原型中，申请入口仅演示按钮与弹层交互。</p>
+    <ul class="apply-list">
+      <li>第一步：提交企业与联系人信息（本单不采集真实信息）。</li>
+      <li>第二步：工作人员联系并确认空间需求。</li>
+      <li>第三步：安排到访体验，确认会员权益。</li>
+    </ul>
+    <p class="apply-note">如希望了解空间，可先使用「预约参观」表单。</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-primary" data-close="apply">知道了</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

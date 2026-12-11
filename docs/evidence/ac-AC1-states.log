@@ -1,0 +1,14 @@
+# run_at 2026-12-11T17:04:58.098Z
+# 字段：AC	状态项	期望值	实测值	证据文件
+AC1	viewports	期望=2	实测=2	证据=board-desktop-1440.png
+AC1	nav_visible_desktop	期望=1	实测=1	证据=board-desktop-1440.png
+AC1	nav_items_desktop	期望=5	实测=5	证据=board-desktop-1440.png
+AC1	desktop_png_bytes	期望=>0	实测=324076	证据=board-desktop-1440.png
+AC1	no_horizontal_scroll	期望=375	实测=375	证据=board-mobile-375.png
+AC1	hamburger_on_mobile	期望=1	实测=1	证据=board-mobile-375.png
+AC1	menu_toggle	期望=aria-expanded true + 抽屉可见	实测=aria-expanded=true, drawer=true	证据=mobile-menu-open.png
+AC1	drawer_links	期望=5 links + 1 apply button	实测=5 links, 1 button	证据=mobile-menu-open.png
+AC1	drawer_geometry	期望=left>=0, width=330@375	实测=left=45, width=330	证据=mobile-menu-open.png
+AC1	menu_toggle_closed	期望=aria-expanded false + 抽屉隐藏	实测=aria-expanded=false, drawer hidden=true	证据=board-mobile-375.png
+AC1	breakpoint_769	期望=1	实测=1	证据=e2e-run.log
+AC1	breakpoint_767	期望=1	实测=1	证据=e2e-run.log

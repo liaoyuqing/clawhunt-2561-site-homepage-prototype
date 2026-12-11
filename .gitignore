@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+test-results/
+playwright-report/
+clean/
+*.tmp
+REQUIREMENT.md
+session-id.txt
+REVIEW.md
+REVIEW-ROUND-*.md
+BLOCKER.md
+assets.json
+assets-*.json
+HANDOFF.md
+precheck*.json

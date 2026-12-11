@@ -1,0 +1,15 @@
+# run_at 2026-12-11T17:04:58.098Z
+# 字段：AC	状态项	期望值	实测值	证据文件
+AC4	phone_hits	期望=0	实测=0	证据=ac-AC4-states.log
+AC4	landline_hits	期望=0	实测=0	证据=ac-AC4-states.log
+AC4	email_hits	期望=0	实测=0	证据=ac-AC4-states.log
+AC4	address_hits	期望=0	实测=0	证据=ac-AC4-states.log
+AC4	domain_hits	期望=0	实测=0	证据=ac-AC4-states.log
+AC4	no_real_contact	期望=1	实测=1	证据=ac-AC4-states.log
+AC4	pages_scanned	期望=2	实测=/ + /space.html	证据=ac-AC4-states.log
+AC4	tel_mailto_links	期望=0	实测=0	证据=ac-AC4-states.log
+AC4	negative_phone_hits	期望=>=1	实测=1	证据=ac-AC4-states.log
+AC4	negative_address_hits	期望=>=1	实测=1	证据=ac-AC4-states.log
+AC4	negative_email_hits	期望=>=1	实测=1	证据=ac-AC4-states.log
+AC4	negative_domain_hits	期望=>=1	实测=1	证据=ac-AC4-states.log
+AC4	negative_control_red	期望=1	实测=1	证据=ac-AC4-states.log

@@ -1,0 +1,15 @@
+{
+  "name": "clawhunt-2561-site-homepage-prototype",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "S1-PROTO-033 会员空间平台官网首页可点击原型（桌面 1440 与移动 375 双画板，灰度线框，虚构示例数据）",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "playwright test",
+    "verify": "node verify/verify_static.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

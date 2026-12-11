@@ -1,0 +1,9 @@
+# run_at 2026-12-11T17:04:58.098Z
+# 字段：AC	状态项	期望值	实测值	证据文件
+STATES	events_empty_hidden	期望=1（整块隐藏）	实测=1	证据=events-empty.png
+STATES	image_error_fallback	期望=1（显示纹理回退）	实测=1	证据=image-error-fallback.png
+STATES	sticky_nav	期望=吸顶 y=0 + is-scrolled	实测=y=0	证据=e2e-run.log
+STATES	anchor_scroll	期望=活动区块进入视口	实测=top=96	证据=e2e-run.log
+STATES	space_anchor_jump	期望=/space.html#open-desk + 目标高亮	实测=/space.html#open-desk	证据=space-anchor-open-desk.png
+STATES	podcast_toggle_on	期望=true	实测=true	证据=e2e-run.log
+STATES	podcast_toggle_off	期望=false	实测=false	证据=e2e-run.log
