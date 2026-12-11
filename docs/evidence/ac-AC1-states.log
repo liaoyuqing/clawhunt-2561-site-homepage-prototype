@@ -1,9 +1,9 @@
-# run_at 2026-12-11T17:04:58.098Z
+# run_at 2026-12-11T18:07:30.936Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 AC1	viewports	期望=2	实测=2	证据=board-desktop-1440.png
 AC1	nav_visible_desktop	期望=1	实测=1	证据=board-desktop-1440.png
 AC1	nav_items_desktop	期望=5	实测=5	证据=board-desktop-1440.png
-AC1	desktop_png_bytes	期望=>0	实测=324076	证据=board-desktop-1440.png
+AC1	desktop_png_bytes	期望=>0	实测=325634	证据=board-desktop-1440.png
 AC1	no_horizontal_scroll	期望=375	实测=375	证据=board-mobile-375.png
 AC1	hamburger_on_mobile	期望=1	实测=1	证据=board-mobile-375.png
 AC1	menu_toggle	期望=aria-expanded true + 抽屉可见	实测=aria-expanded=true, drawer=true	证据=mobile-menu-open.png

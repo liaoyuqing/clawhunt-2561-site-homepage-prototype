@@ -58,7 +58,7 @@ Playwright 配置内的 `webServer` 会自动启动静态服务；若本机已�
 
 ### AC2 八个区块均可见
 
-`app/index.html` 中 8 个区块均带 `data-section` 与 `data-section-name`，顺序为导航、首屏、数据条、空间类型卡、近期活动、Logo 墙、播客专区、页脚；数量为数据条 4 项、空间卡 4 张、活动 3 场、Logo 12 个、播客 3 期。整页截图 `docs/screenshots/board-desktop-1440.png` 可依次看到全部区块。
+`app/index.html` 中 8 个区块均带 `data-section` 与 `data-section-name`，顺序为导航、首屏、数据条、空间类型卡、近期活动、Logo 墙、播客专区、页脚；数量为数据条 4 项、空间卡 4 张、活动 3 场、Logo 12 个、播客 3 期。数据条四项为在驻会员企业数 168 家、举办活动场次 412 场、促成对接次数 2,860 次、可用工位数 96 个，下方明确标注虚构示例值。整页截图 `docs/screenshots/board-desktop-1440.png` 可依次看到全部区块。
 
 ### AC3 预约参观弹层走通填写 → 提交 → 显示已收到
 

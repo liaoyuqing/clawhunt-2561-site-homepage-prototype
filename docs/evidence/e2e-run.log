@@ -1,19 +1,20 @@
+[WebServer] (node:18756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 11 tests using 1 worker
 
-(node:49136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:39748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok  1 tests\e2e\homepage.spec.ts:46:3 › AC1 桌面 1440 与移动 375 两套画板，移动端汉堡菜单 › AC1 双视口画板与汉堡展开收起 (3.0s)
-  ok  2 tests\e2e\homepage.spec.ts:103:3 › AC2 导航/首屏/数据条/空间卡/近期活动/Logo 墙/播客专区/页脚 › AC2 八区块齐全、顺序正确且各自可见 (1.1s)
-  ok  3 tests\e2e\homepage.spec.ts:136:3 › AC3 预约参观：填写 → 提交 → 已收到 › AC3 表单校验、提交中、已收到与回显 (3.0s)
-  ok  4 tests\e2e\homepage.spec.ts:172:3 › AC3 预约参观：填写 → 提交 → 已收到 › AC3 提交失败状态保留输入并可重试 (2.5s)
-  ok  5 tests\e2e\homepage.spec.ts:206:3 › AC4 画板中不出现真实地址、手机号或真实联系方式 › AC4 首页与空间锚点页文本属性扫描为 0 命中 (928ms)
-  ok  6 tests\e2e\homepage.spec.ts:231:3 › AC4 画板中不出现真实地址、手机号或真实联系方式 › AC4 反向对照：故意写入手机号与地址时检查必须变红 (688ms)
-  ok  7 tests\e2e\homepage.spec.ts:253:3 › 状态覆盖：近期活动为空、图片加载失败 › 近期活动为空时整块隐藏 (961ms)
-  ok  8 tests\e2e\homepage.spec.ts:261:3 › 状态覆盖：近期活动为空、图片加载失败 › 图片加载失败显示纹理回退 (838ms)
-  ok  9 tests\e2e\homepage.spec.ts:278:3 › 交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态 › 导航吸顶与同页锚点滚动 (2.0s)
-  ok 10 tests\e2e\homepage.spec.ts:294:3 › 交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态 › 空间卡跳转到空间页对应锚点并高亮 (906ms)
-  ok 11 tests\e2e\homepage.spec.ts:305:3 › 交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态 › 播客播放按钮切换播放态 (903ms)
+  ok  1 tests\e2e\homepage.spec.ts:46:3 › AC1 桌面 1440 与移动 375 两套画板，移动端汉堡菜单 › AC1 双视口画板与汉堡展开收起 (4.4s)
+  ok  2 tests\e2e\homepage.spec.ts:103:3 › AC2 导航/首屏/数据条/空间卡/近期活动/Logo 墙/播客专区/页脚 › AC2 八区块齐全、顺序正确且各自可见 (840ms)
+  ok  3 tests\e2e\homepage.spec.ts:146:3 › AC3 预约参观：填写 → 提交 → 已收到 › AC3 表单校验、提交中、已收到与回显 (2.7s)
+  ok  4 tests\e2e\homepage.spec.ts:182:3 › AC3 预约参观：填写 → 提交 → 已收到 › AC3 提交失败状态保留输入并可重试 (2.9s)
+  ok  5 tests\e2e\homepage.spec.ts:216:3 › AC4 画板中不出现真实地址、手机号或真实联系方式 › AC4 首页与空间锚点页文本属性扫描为 0 命中 (730ms)
+  ok  6 tests\e2e\homepage.spec.ts:241:3 › AC4 画板中不出现真实地址、手机号或真实联系方式 › AC4 反向对照：故意写入手机号与地址时检查必须变红 (652ms)
+  ok  7 tests\e2e\homepage.spec.ts:263:3 › 状态覆盖：近期活动为空、图片加载失败 › 近期活动为空时整块隐藏 (816ms)
+  ok  8 tests\e2e\homepage.spec.ts:271:3 › 状态覆盖：近期活动为空、图片加载失败 › 图片加载失败显示纹理回退 (783ms)
+  ok  9 tests\e2e\homepage.spec.ts:288:3 › 交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态 › 导航吸顶与同页锚点滚动 (1.8s)
+  ok 10 tests\e2e\homepage.spec.ts:304:3 › 交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态 › 空间卡跳转到空间页对应锚点并高亮 (915ms)
+  ok 11 tests\e2e\homepage.spec.ts:315:3 › 交互：导航吸顶、锚点滚动、空间卡锚点跳转、播客播放态 › 播客播放按钮切换播放态 (699ms)
 
-  11 passed (21.9s)
-EXIT=0
+  11 passed (24.1s)

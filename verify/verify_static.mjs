@@ -25,7 +25,18 @@ line("section_order", expectedOrder.join(">"), sections.join(">"), sections.join
 
 /* 2. 数量 */
 const countAll = (source, pattern) => [...source.matchAll(pattern)].length;
-line("stat_items", "4", String(countAll(indexHtml, /class="stat-item"/g)), countAll(indexHtml, /class="stat-item"/g) === 4);
+const statItems = [...indexHtml.matchAll(/<li class="stat-item"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+const statExpected = [
+  ["members", "在驻会员企业数", "168", "家"],
+  ["events", "举办活动场次", "412", "场"],
+  ["matches", "促成对接次数", "2,860", "次"],
+  ["desks", "可用工位数", "96", "个"]
+];
+const statOk = statItems.length === 4 && statExpected.every(([key, label, num, unit]) => {
+  const item = statItems.find((raw) => raw.includes('data-stat="' + key + '"')) || "";
+  return item.includes('data-stat="' + key + '"') && item.includes('<span class="stat-label">' + label + "</span>") && item.includes('<strong class="stat-value">' + num + '<span class="stat-unit">' + unit + "</span>");
+});
+line("stat_items", "4 项：在驻会员企业数168家/举办活动场次412场/促成对接次数2,860次/可用工位数96个", String(statItems.length), statOk);
 line("space_cards", "4", String(countAll(indexHtml, /class="space-card"/g)), countAll(indexHtml, /class="space-card"/g) === 4);
 line("event_rows", "3", String(countAll(indexHtml, /class="event-row"/g)), countAll(indexHtml, /class="event-row"/g) === 3);
 line("logo_cells", "12", String(countAll(indexHtml, /class="logo-cell"/g)), countAll(indexHtml, /class="logo-cell"/g) === 12);

@@ -1,6 +1,6 @@
 PASS	section_count	期望=8	实测=8
 PASS	section_order	期望=nav>hero>stats>spaces>events>logos>podcasts>footer	实测=nav>hero>stats>spaces>events>logos>podcasts>footer
-PASS	stat_items	期望=4	实测=4
+PASS	stat_items	期望=4 项：在驻会员企业数168家/举办活动场次412场/促成对接次数2,860次/可用工位数96个	实测=4
 PASS	space_cards	期望=4	实测=4
 PASS	event_rows	期望=3	实测=3
 PASS	logo_cells	期望=12	实测=12

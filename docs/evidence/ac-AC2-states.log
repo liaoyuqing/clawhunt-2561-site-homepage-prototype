@@ -1,4 +1,4 @@
-# run_at 2026-12-11T17:04:58.098Z
+# run_at 2026-12-11T18:07:30.936Z
 # 字段：AC	状态项	期望值	实测值	证据文件
 AC2	sections	期望=8	实测=8	证据=board-desktop-1440.png
 AC2	section_names_exact	期望=8 逐字一致	实测=导航 / 首屏 / 数据条 / 空间类型卡 / 近期活动 / Logo 墙 / 播客专区 / 页脚	证据=board-desktop-1440.png
@@ -10,6 +10,7 @@ AC2	section_visible_events	期望=近期活动	实测=可见	证据=board-deskto
 AC2	section_visible_logos	期望=Logo 墙	实测=可见	证据=board-desktop-1440.png
 AC2	section_visible_podcasts	期望=播客专区	实测=可见	证据=board-desktop-1440.png
 AC2	section_visible_footer	期望=页脚	实测=可见	证据=board-desktop-1440.png
+AC2	stats_values	期望=在驻会员企业数168家/举办活动场次412场/促成对接次数2,860次/可用工位数96个	实测=在驻会员企业数168家；举办活动场次412场；促成对接次数2,860次；可用工位数96个	证据=board-desktop-1440.png
 AC2	data_items	期望=4	实测=4	证据=board-desktop-1440.png
 AC2	space_cards	期望=4	实测=4	证据=board-desktop-1440.png
 AC2	recent_events	期望=3	实测=3	证据=board-desktop-1440.png
