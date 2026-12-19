@@ -14,6 +14,9 @@ S1-PROTO-033 交付工程：会员空间平台官网首页的灰度线框中保�
 | `scripts/serve.mjs` | 本地静态服务，默认端口 4912，仅监听本机 |
 | `tests/e2e/homepage.spec.ts` | 14 条 Playwright 用例，覆盖 4 条验收条件、统一入口、提交幂等与全部状态 |
 | `verify/verify_static.mjs` | 不依赖浏览器的静态自检：区块顺序与数量、虚构标注、联系方式与禁词扫描 |
+| `scripts/record-booking.mjs` | AC3 返修补录屏脚本：Playwright 真实鼠标 / 键盘走通预约流程并录制，断言写入证据日志 |
+| `docs/recordings/booking-flow.mp4` | AC3 录屏成片：H.264 MP4，1440×900、25 fps、23.72 秒、593 帧、无音轨 |
+| `docs/evidence/ac3-recording.log` | 本次录屏的逐条断言、关键时间点、成片 ffprobe 实测与 `SUMMARY PASS` |
 | `docs/INTERACTION.md` | 交互说明交付物 |
 | `docs/screenshots/` | 双画板、汉堡菜单、预约三步、失败态、空活动、图片回退、空间锚点截图 |
 | `docs/evidence/` | 每个 AC 的状态日志、测试运行日志、静态自检日志、截图清单 |
@@ -48,6 +51,7 @@ Playwright 配置内的 `webServer` 会自动启动静态服务；若本机已�
 
 - `npx playwright test`：14 passed，退出码 0。
 - `node verify/verify_static.mjs`：ALL PASS，退出码 0。
+- `npm run record`：末行 `SUMMARY PASS assertions=74 failed=0`，退出码 0；成片规格见下方「AC3 录屏」。
 
 ## 验收条件逐条复现
 
@@ -70,6 +74,25 @@ Playwright 配置内的 `webServer` 会自动启动静态服务；若本机已�
 3. 提交后进入提交中状态：按钮变「提交中…」、输入框禁用、加载条出现；截图 `docs/screenshots/booking-submitting.png`。
 4. 1.4 秒后显示「已收到您的预约」与「已收到，工作人员将联系你。」，并回显四项输入；截图 `docs/screenshots/booking-done.png`。
 5. 提交幂等：连点两次提交只发生一次 loading 与一次 done；提交中关闭弹层会取消定时器并复位，重新打开后可再次正常提交（均有端到端断言）。
+
+#### AC3 录屏：`docs/recordings/booking-flow.mp4`
+
+- **成片**：`docs/recordings/booking-flow.mp4`，MP4（H.264 High、yuv420p）、1440×900、25 fps CFR、593 帧、23.72 秒、无音轨、faststart；大小 **1517246 字节**，SHA-256 `7f08d95ec2e9caf180ebcd45ed3cd8c55fe5b26a04113eda1f7cad5a74c3d753`。这不是剪辑或合成动画，而是 Playwright `recordVideo` 实录的 VP9 WebM 原片经 ffmpeg 仅转码封装为 H.264 MP4 的结果，画面内容未裁剪、未重绘、未替换。
+- **录制方式**：`scripts/record-booking.mjs` 启动 `scripts/serve.mjs` 的临时回环端口，用新式 Chromium headless（`channel: "chromium"`）以 1440×900 打开首页；全部点击、键入、方向键切分原生日期输入、Tab 均由 `page.mouse` / `page.keyboard` 真实派发。叠层只有模拟指针、点击水波纹和底部字幕（`pointer-events: none`、`aria-hidden="true"`），只更新叠层自身的样式与字幕，不改任何业务字段、业务状态、存储或网络；成功态完全由页面自带的 1.4 秒提交状态机真实产生，脚本只读取并断言它。叠层字幕的状态切换只读 `<dialog>` 的 `open` 与 `data-booking-state`，弹层打开、提交中、成功三种状态与原页面同帧更新，避免字幕滞后造成误读。
+- **成片时间线（以入仓 MP4 抽帧核对为准）**：
+  - `0.04s` 首帧已是完整首页与开场字幕「会员空间平台原型 · AC3 预约参观：填写 → 提交 → 已收到」，无长时间白屏。
+  - `≈2.05s` 光标已到首屏「预约参观」按钮上，字幕①「点击首页首屏的『预约参观』按钮」；像素差确认白底黑描边的指针箭头叠层可见于按钮之上。
+  - `≈2.50s` 弹层打开：标题「预约参观」、四个字段空白、提交按钮禁用，字幕②；随后鼠标依次聚焦各字段。
+  - `≈5.0s–14.25s` 键盘输入姓名「示例用户」、手机号「13800001234」、企业名称「示例科技」、期望日期「2026-12-26」，逐项有字幕③；`14.25s` 抽帧可见四项已填、提示「四项信息已填写完整，可以提交。」且提交按钮启用。
+  - `≈16.8s` 鼠标点击「提交预约」；`16.84s` 抽帧已是提交中：按钮变「提交中…」、状态「正在提交，请稍候…」、加载条「正在提交预约，请稍候…」、字幕⑤「提交中…：输入框与按钮禁用，加载条显示『正在提交预约，请稍候…』」；`17.00s`、`18.20s` 抽帧仍为同一提交中界面。
+  - `18.24s` 抽帧已切换成功页：大字「已收到您的预约」、正文「已收到，工作人员将联系你。」、姓名 / 手机号 / 企业名称 / 期望日期四项回显（示例用户 / 13800001234 / 示例科技 / 2026-12-26），字幕⑥「已收到：页面显示『已收到您的预约』与『已收到，工作人员将联系你。』并回显四项」。`18.40s`、`23.68s` 等后续抽帧仍停在成功页，成功画面持续约 5.5 秒；成片于 `23.72s` 结束。
+- **断言与日志**：`node scripts/record-booking.mjs` 末行 `SUMMARY PASS assertions=74 failed=0`；逐条 PASS 记录在 `docs/evidence/ac3-recording.log`，含真实计时 `click_to_done_ms=1661`（页面真实 1.4 s 定时器 + 自动化读取时延）、各字段值、提交中 / 已收到文案与回显断言、成片 593 帧可解码与 25 fps 校验。录入的四项均为页面示例值（示例用户 / 13800001234 / 示例科技 / 2026-12-26），不采集真实个人信息。控制台断言：原始 console error 仅 1 条浏览器自动请求 `/favicon.ico` 的 404（页面未声明站点图标，属取证环境基础设施噪声），日志以 `OBSERVED console_errors_raw 1 app_console_errors=0 benign_favicon_404=1` 明示；`console_errors_only_benign_favicon_404` 与 `console_errors_app=0` 均 PASS，`page_errors=0`。`app/` 页面本体零改动。
+- **复录命令**：
+  ```bash
+  npm install --prefer-offline      # 安装 @playwright/test；浏览器需预先 npx playwright install chromium
+  npm run record                    # 等价于 node scripts/record-booking.mjs
+  ```
+  运行环境需 PATH 上有 `ffmpeg` 与 `ffprobe`（脚本用 libx264 转码并以 ffprobe 校验成片）。脚本会覆盖重写 `docs/recordings/booking-flow.mp4` 与 `docs/evidence/ac3-recording.log`；期望日期自动取运行当天 +7 天（入仓成片运行日为 2026-12-19，故为 2026-12-26），编码后字节数与 SHA-256 会随运行时刻略有变化。录制成片不含任何真实姓名、手机号或企业信息，四项均为页面自带示例值。
 
 ### AC4 不出现真实地址、手机号或其他真实联系方式
 

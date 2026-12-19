@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "playwright test",
-    "verify": "node verify/verify_static.mjs"
+    "verify": "node verify/verify_static.mjs",
+    "record": "node scripts/record-booking.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2"

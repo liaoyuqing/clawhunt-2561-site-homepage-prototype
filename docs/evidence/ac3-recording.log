@@ -1,0 +1,113 @@
+AC3 RECORDING EVIDENCE — 2561 S1-PROTO-033 预约参观主流程
+started_local=2026-12-19T06:55:25.974Z
+target=docs/recordings/booking-flow.mp4 fps=25 viewport=1440x900
+overlay=visual only: simulated cursor + click ripple + bottom caption (#__rec-visual-layer, pointer-events:none, aria-hidden); business state untouched, success comes from the real page submit state machine
+input=Playwright page.mouse (move/click) + page.keyboard (type/ArrowRight/Tab); date is typed into the native date input as year/month/day segments
+static_server=scripts/serve.mjs on an ephemeral loopback port
+sample_data=name:示例用户 phone:13800001234 company:示例科技 date:2026-12-26 (run date + 7 days)
+browser=Chromium 159.0.8154.6 channel=chromium headless
+PASS	page_title	t=1.21s	expected="会员空间平台 · 官网首页（灰度原型 · 虚构示例）"	actual="会员空间平台 · 官网首页（灰度原型 · 虚构示例）"
+PASS	hero_entry_text	t=1.23s	expected="预约参观"	actual="预约参观"
+PASS	hero_entry_visible	t=1.23s	expected="true"	actual="true"
+PASS	dialog_closed_initially	t=1.23s	expected="true"	actual="true"
+MILESTONE	entry_pointer_at_button	t=2.48s	pointer over 预约参观
+MILESTONE	dialog_opened	t=3.06s	clicked 预约参观 with real mouse
+PASS	click_entry_opens_dialog	t=3.06s	expected="true"	actual="true"
+PASS	dialog_open_property	t=3.07s	expected="true"	actual="true"
+PASS	dialog_title	t=3.07s	expected="预约参观"	actual="预约参观"
+PASS	field_visible_bk-name	t=3.08s	expected="true"	actual="true"
+PASS	field_visible_bk-phone	t=3.08s	expected="true"	actual="true"
+PASS	field_visible_bk-company	t=3.08s	expected="true"	actual="true"
+PASS	field_visible_bk-date	t=3.08s	expected="true"	actual="true"
+PASS	field_values_empty	t=3.09s	expected="@@@@"	actual="@@@@"
+PASS	submit_disabled_when_empty	t=3.10s	expected="true"	actual="true"
+PASS	submit_label_idle	t=3.10s	expected="提交预约"	actual="提交预约"
+PASS	status_when_empty	t=3.10s	expected="请完整填写四项信息后提交。"	actual="请完整填写四项信息后提交。"
+PASS	dialog_state_form	t=3.10s	expected="form"	actual="form"
+PASS	dialog_empty_fits_in_frame	t=3.12s	expected="true"	actual="true"
+OBSERVED	dialog_box_on_open	x=440 y=68 w=560 h=764
+PASS	focus_bk-name	t=5.20s	expected="bk-name"	actual="bk-name"
+PASS	value_bk-name	t=6.06s	expected="示例用户"	actual="示例用户"
+PASS	aria_invalid_bk-name	t=6.07s	expected="false"	actual="false"
+PASS	focus_bk-phone	t=7.74s	expected="bk-phone"	actual="bk-phone"
+PASS	value_bk-phone	t=9.14s	expected="13800001234"	actual="13800001234"
+PASS	aria_invalid_bk-phone	t=9.15s	expected="false"	actual="false"
+PASS	focus_bk-company	t=10.83s	expected="bk-company"	actual="bk-company"
+PASS	value_bk-company	t=11.68s	expected="示例科技"	actual="示例科技"
+PASS	aria_invalid_bk-company	t=11.69s	expected="false"	actual="false"
+PASS	submit_still_disabled_after_3_of_4	t=12.25s	expected="true"	actual="true"
+PASS	focus_bk-date	t=13.36s	expected="bk-date"	actual="bk-date"
+PASS	value_bk-date	t=14.60s	expected="2026-12-26"	actual="2026-12-26"
+PASS	aria_invalid_bk-date	t=14.60s	expected="false"	actual="false"
+PASS	submit_enabled_when_all_valid	t=14.61s	expected="true"	actual="true"
+PASS	status_when_all_valid	t=14.62s	expected="四项信息已填写完整，可以提交。"	actual="四项信息已填写完整，可以提交。"
+PASS	all_four_values	t=14.62s	expected="示例用户|13800001234|示例科技|2026-12-26"	actual="示例用户|13800001234|示例科技|2026-12-26"
+MILESTONE	form_filled_valid	t=14.63s	name=示例用户 phone=13800001234 company=示例科技 date=2026-12-26
+MILESTONE	submit_pointer_at_button	t=17.02s	pointer over 提交预约
+MILESTONE	submit_clicked	t=17.13s	real mouse click on 提交预约
+MILESTONE	loading_visible	t=17.14s	提交中 state visible
+PASS	state_loading_attr	t=17.14s	expected="loading"	actual="loading"
+PASS	loading_panel_visible	t=17.15s	expected="true"	actual="true"
+PASS	loading_text	t=17.15s	expected="正在提交预约，请稍候…"	actual="正在提交预约，请稍候…"
+PASS	submit_disabled_while_loading	t=17.15s	expected="true"	actual="true"
+PASS	submit_label_while_loading	t=17.16s	expected="提交中…"	actual="提交中…"
+PASS	submit_aria_busy_while_loading	t=17.16s	expected="true"	actual="true"
+PASS	status_while_loading	t=17.16s	expected="正在提交，请稍候…"	actual="正在提交，请稍候…"
+PASS	inputs_disabled_while_loading	t=17.17s	expected="true,true,true,true"	actual="true,true,true,true"
+PASS	result_not_shown_during_loading	t=17.17s	expected="true"	actual="true"
+PASS	spinner_visible	t=17.17s	expected="true"	actual="true"
+MILESTONE	success_visible	t=18.79s	已收到 state visible
+PASS	real_timer_ms_click_to_done	t=18.79s	expected="[1200, 2600]"	actual="1661"
+PASS	state_done_attr	t=18.79s	expected="done"	actual="done"
+PASS	result_visible	t=18.79s	expected="true"	actual="true"
+PASS	result_heading	t=18.80s	expected="已收到您的预约"	actual="已收到您的预约"
+PASS	result_text_exact	t=18.80s	expected="已收到，工作人员将联系你。"	actual="已收到，工作人员将联系你。"
+PASS	result_text_contains_required_phrase	t=18.80s	expected="true"	actual="contains 已收到，工作人员将联系你"
+PASS	recap_name	t=18.81s	expected="示例用户"	actual="示例用户"
+PASS	recap_phone	t=18.81s	expected="13800001234"	actual="13800001234"
+PASS	recap_company	t=18.81s	expected="示例科技"	actual="示例科技"
+PASS	recap_date	t=18.81s	expected="2026-12-26"	actual="2026-12-26"
+PASS	form_panel_hidden_after_done	t=18.82s	expected="true"	actual="true"
+PASS	loading_panel_hidden_after_done	t=18.82s	expected="true"	actual="true"
+PASS	dialog_done_fits_in_frame	t=18.82s	expected="true"	actual="true"
+OBSERVED	dialog_box_on_done	x=440 y=195 w=560 h=511
+OBSERVED	click_to_done_ms	1661	loading_visible_after_click_ms	12
+MILESTONE	success_hold_start	t=19.50s	pointer parked outside modal; success screen stays visible
+MILESTONE	success_hold_end	t=24.12s	4.6 s hold complete
+PASS	page_errors	t=24.12s	expected="0"	actual="0"
+OBSERVED	console_errors_raw	1	app_console_errors=0	benign_favicon_404=1
+OBSERVED	console_error_messages	/favicon.ico -> Failed to load resource: the server responded with a status of 404 (Not Found)
+PASS	console_errors_only_benign_favicon_404	t=24.12s	expected="1"	actual="1"
+PASS	console_errors_app	t=24.12s	expected="0"	actual="0"
+PASS	dialog_still_done_at_end	t=24.12s	expected="done"	actual="done"
+MILESTONE	recording_end	t=24.12s	context closes; recording finalized
+RAW	playwright_recordVideo	container=matroska,webm	codec=vp9	1440x900	avg_fps=25/1	r_fps=25/1	duration_s=23.72	bytes=2975987
+MEDIA	ffprobe docs/recordings/booking-flow.mp4
+PASS	mp4_container	t=28.69s	expected="mp4"	actual="mp4"
+PASS	mp4_video_stream_count	t=28.69s	expected="1"	actual="1"
+PASS	mp4_audio_stream_count	t=28.69s	expected="0"	actual="0"
+PASS	mp4_codec	t=28.69s	expected="h264"	actual="h264"
+PASS	mp4_width	t=28.69s	expected="1440"	actual="1440"
+PASS	mp4_height	t=28.69s	expected="900"	actual="900"
+PASS	mp4_pix_fmt	t=28.69s	expected="yuv420p"	actual="yuv420p"
+PASS	mp4_avg_frame_rate	t=28.69s	expected="25/1"	actual="25/1"
+PASS	mp4_r_frame_rate	t=28.69s	expected="25/1"	actual="25/1"
+PASS	mp4_frames_readable	t=28.69s	expected="true"	actual="true"
+PASS	mp4_frames_match_25fps_duration	t=28.69s	expected="[592, 594]"	actual="593"
+PASS	mp4_duration_reasonable_s	t=28.69s	expected="[12, 180]"	actual="23.72"
+PASS	mp4_faststart_detected	t=28.69s	expected="true"	actual="true"
+PASS	mp4_bytes_match_stat	t=28.69s	expected="1517246"	actual="1517246"
+MEDIA	container=mov,mp4,m4a,3gp,3g2,mj2	codec=h264	profile=High	1440x900	pix_fmt=yuv420p	avg_fps=25/1	r_fps=25/1	frames=593	duration_s=23.72	bit_rate=509069	bytes=1517246	sha256=7f08d95ec2e9caf180ebcd45ed3cd8c55fe5b26a04113eda1f7cad5a74c3d753
+MEDIA	size_vs_frames	expected_frames=593	actual_frames=593
+TIMEBASE	context_created_to_end_s=24.12	video_duration_s=23.72	approx_lead_in_s=0.40
+VIDEO_TIMELINE	entry_pointer_at_button	video_t=2.09s	script_t=2.48s	pointer over 预约参观
+VIDEO_TIMELINE	dialog_opened	video_t=2.66s	script_t=3.06s	clicked 预约参观 with real mouse
+VIDEO_TIMELINE	form_filled_valid	video_t=14.23s	script_t=14.63s	name=示例用户 phone=13800001234 company=示例科技 date=2026-12-26
+VIDEO_TIMELINE	submit_pointer_at_button	video_t=16.63s	script_t=17.02s	pointer over 提交预约
+VIDEO_TIMELINE	submit_clicked	video_t=16.73s	script_t=17.13s	real mouse click on 提交预约
+VIDEO_TIMELINE	loading_visible	video_t=16.74s	script_t=17.14s	提交中 state visible
+VIDEO_TIMELINE	success_visible	video_t=18.39s	script_t=18.79s	已收到 state visible
+VIDEO_TIMELINE	success_hold_start	video_t=19.10s	script_t=19.50s	pointer parked outside modal; success screen stays visible
+VIDEO_TIMELINE	success_hold_end	video_t=23.72s	script_t=24.12s	4.6 s hold complete
+VIDEO_TIMELINE	recording_end	video_t=23.72s	script_t=24.12s	context closes; recording finalized
+SUMMARY PASS assertions=74 failed=0 mp4=docs/recordings/booking-flow.mp4 bytes=1517246 sha256=7f08d95ec2e9caf180ebcd45ed3cd8c55fe5b26a04113eda1f7cad5a74c3d753 duration_s=23.72 resolution=1440x900 fps=25 codec=h264 pix_fmt=yuv420p frames=593 audio=none
